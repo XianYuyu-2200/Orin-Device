@@ -4,9 +4,9 @@
 
 ## 1. 脚本文件: `set_jetson_fan.sh`
 1. 创建脚本文件：
-   ```bash
-   sudo vim /usr/local/bin/set_jetson_fan.sh
-   ```
+```bash
+sudo vim /usr/local/bin/set_jetson_fan.sh
+```
 2. 复制粘贴以下内容。
 ```bash
 #!/bin/bash
@@ -18,15 +18,15 @@ done
 /usr/bin/jetson_clocks --fan
 ```
 3. 赋予执行权限：
-   ```bash
-   sudo chmod +x /usr/local/bin/set_jetson_fan.sh
-   ```
+```bash
+sudo chmod +x /usr/local/bin/set_jetson_fan.sh
+```
 
 ## 2. Systemd 服务文件: `set-jetson-fan.service`
 1. 创建服务文件：
-   ```bash
-   sudo vim /etc/systemd/system/set-jetson-fan.service
-   ```
+```bash
+sudo vim /etc/systemd/system/set-jetson-fan.service
+```
 2. 复制粘贴以下内容。
 ```ini
 [Unit] 
@@ -43,12 +43,12 @@ RemainAfterExit=true
 WantedBy=multi-user.target
 ```
 3. 重新加载 systemd 并启用服务：
-   ```bash
-   sudo systemctl daemon-reload
-   sudo systemctl enable set-jetson-fan.service
-   sudo systemctl start set-jetson-fan.service
-   ```
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable set-jetson-fan.service
+sudo systemctl start set-jetson-fan.service
+```
 4. 检查服务状态：
-   ```bash
-   sudo systemctl status set-jetson-fan.service
-   ```
+```bash
+sudo systemctl status set-jetson-fan.service
+```
